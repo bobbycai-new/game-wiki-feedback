@@ -1,0 +1,70 @@
+name: 数据反馈
+description: 报告某条数据有误，或补充正确值
+title: "[游戏名] 数据类型 ID 反馈"
+labels: ["数据校正"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢帮助校正数据！请尽量填全字段。
+        若从站点反馈链接跳来，部分字段已预填，直接补充"正确值"即可。
+
+  - type: input
+    id: game
+    attributes:
+      label: 游戏名
+      description: 哪个游戏的攻略站？
+      placeholder: Heartopia
+    validations:
+      required: true
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: 数据类型
+      options:
+        - 鱼类
+        - NPC / 角色
+        - 食谱
+        - 攻略内容
+        - 其他
+    validations:
+      required: true
+
+  - type: input
+    id: dataid
+    attributes:
+      label: 数据 ID
+      description: 如 fish-001 / npc-013 / recipe-003（站点反馈链接会自动带）
+      placeholder: fish-001
+    validations:
+      required: true
+
+  - type: input
+    id: current
+    attributes:
+      label: 当前值（站内显示的）
+      placeholder: 例：天鳈 / 巨木江 / 💰50
+
+  - type: textarea
+    id: correct
+    attributes:
+      label: 正确值 / 问题描述
+      description: 你认为正确的值，或描述哪里有问题
+      placeholder: 例：这条鱼正确中文名应为 xxx，或售价应为 xxx
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: 依据 / 来源（可选）
+      placeholder: 游戏内实测 / 官方中文版 / 截图
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我已核对，这条信息确实可能有误
+          required: true
